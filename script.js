@@ -2,19 +2,22 @@ const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector(".nav");
 const reveals = document.querySelectorAll(".reveal");
+const isSolidHeader = header?.classList.contains("is-solid");
 
 const onScroll = () => {
-  if (!header) return;
+  if (!header || isSolidHeader) return;
   header.classList.toggle("is-scrolled", window.scrollY > 24);
 };
 
 navToggle?.addEventListener("click", () => {
-  nav?.classList.toggle("is-open");
+  const open = nav?.classList.toggle("is-open");
+  navToggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
 });
 
 nav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     nav.classList.remove("is-open");
+    navToggle?.setAttribute("aria-label", "Menüyü aç");
   });
 });
 
@@ -28,11 +31,11 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+    { threshold: 0.16, rootMargin: "0px 0px -6% 0px" }
   );
 
   reveals.forEach((el, index) => {
-    el.style.transitionDelay = `${Math.min(index % 4, 3) * 80}ms`;
+    el.style.transitionDelay = `${Math.min(index % 5, 4) * 70}ms`;
     observer.observe(el);
   });
 } else {

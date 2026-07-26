@@ -1,0 +1,89 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3>Yeri güncelle</h3>
+    <form
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Başlık</label>
+        <input
+          name="listing[title]"
+          type="text"
+          value="<%= listing.title %>"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Başlık uygun görünüyor!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Açıklama</label>
+        <textarea
+          name="listing[description]"
+          type="text"
+          class="form-control"
+          required
+        ><%= listing.description %></textarea>
+        <div class="invalid-feedback">Lütfen kısa bir açıklama girin</div>
+      </div>
+
+      <div class="mb-3">
+        <p>Mevcut görsel</p>
+        <img
+          src="<%= originalImgUrl %>"
+          class="img-fluid"
+          style="max-width: 300px; max-height: 250px; object-fit: cover"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Yeni görsel yükle</label>
+        <input name="listing[image][url]" type="file" class="form-control" />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Giriş ücreti (₺)</label>
+          <input
+            name="listing[price]"
+            type="number"
+            value="<%= listing.price %>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Ücret geçerli olmalı</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Ülke</label>
+          <input
+            name="listing[country]"
+            type="text"
+            value="<%= listing.country %>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Ülke adı geçerli olmalı</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Konum</label>
+        <input
+          name="listing[location]"
+          type="text"
+          value="<%= listing.location %>"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Konum geçerli olmalı</div>
+      </div>
+      <button class="btn btn-dark edit-btn mt-2 mb-5">Kaydet</button>
+    </form>
+  </div>
+</div>

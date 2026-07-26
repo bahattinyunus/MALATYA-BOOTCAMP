@@ -1,21 +1,34 @@
-# Malatya Tanıtım Sitesi
+# Malatya Bootcamp — Tanıtım Sitesi
 
-Malatya’yı tanıtan sade, tek sayfalık bir web sitesi.
+Araştırma temelli Malatya turizm / tanıtım projesi.
 
-## Çalıştırma
+## Statik site (önerilen önizleme)
 
-Dosyayı tarayıcıda açın:
+Çok sayfalı tanıtım sitesi — MongoDB gerektirmez:
+
+| Sayfa | İçerik |
+| ----- | ------ |
+| `index.html` | Ana sayfa, şehir özeti, kayısı, öne çıkanlar |
+| `yerler.html` | Arslantepe, Battalgazi, vadiler, müzeler, Nemrut |
+| `mutfak.html` | Kayısılı kavurma, gırık, banık, tatlılar |
+| `rehber.html` | Ulaşım, mevsim, şehir içi, 2 günlük plan |
 
 ```bash
-start index.html
+python -m http.server 5500
 ```
 
-veya Live Server ile `index.html` dosyasını açın.
+Tarayıcı: http://127.0.0.1:5500
 
-## Bölümler
+## Kaynaklar (özet)
 
-- Hero: Malatya markası ve giriş
-- Şehir: kısa tanıtım
-- Kayısı: şehrin simgesi
-- Keşfet: ziyaret noktaları
-- Ziyaret: ne zaman gelmeli
+- [Malatya Valiliği — Arslantepe](https://www.malatya.gov.tr/arslantepe-hoyugu)
+- [Kültür ve Turizm İl Müdürlüğü — Gezilecek Yerler](https://malatya.ktb.gov.tr/TR-378938/gezilecek-yerler.html)
+- [Kültür Portalı — Malatya Mutfağı](https://www.kulturportali.gov.tr/turkiye/malatya/neyenir/malatya-mutfagi)
+- [Malatya Büyükşehir — Ulaşım](https://www.malatya.bel.tr/sayfa/sehrin-ulasimi)
+
+## Express uygulaması
+
+`wanderlust-mern-fullstack/` klasöründe yer listesi + auth + yorum sistemi vardır.
+Malatya seed verisi `init/data.js` içindedir. Çalıştırmak için MongoDB Atlas, `.env` ve `npm install` gerekir (OneDrive senkron klasörlerinde `npm install` sorun çıkarabilir; yerel diske kopyalayın).
+
+Detay: [wanderlust-mern-fullstack/README.md](wanderlust-mern-fullstack/README.md)
