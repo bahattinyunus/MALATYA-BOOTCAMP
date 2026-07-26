@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arch-yunus.github.io/MALATYA-BOOTCAMP/sitemap.xml

@@ -1,34 +1,43 @@
 # Malatya Bootcamp — Tanıtım Sitesi
 
-Araştırma temelli Malatya turizm / tanıtım projesi.
+Araştırma temelli, çok sayfalı Malatya turizm / tanıtım projesi.
 
-## Statik site (önerilen önizleme)
-
-Çok sayfalı tanıtım sitesi — MongoDB gerektirmez:
+## Sayfalar
 
 | Sayfa | İçerik |
 | ----- | ------ |
-| `index.html` | Ana sayfa, şehir özeti, kayısı, öne çıkanlar |
-| `yerler.html` | Arslantepe, Battalgazi, vadiler, müzeler, Nemrut |
-| `mutfak.html` | Kayısılı kavurma, gırık, banık, tatlılar |
-| `rehber.html` | Ulaşım, mevsim, şehir içi, 2 günlük plan |
+| `index.html` | Ana sayfa, kayısı, öne çıkanlar |
+| `yerler.html` | Gezilecek yerler + kategori filtresi |
+| `mutfak.html` | Yöresel lezzetler |
+| `etkinlikler.html` | Kayısı Festivali, film festivali |
+| `rehber.html` | Ulaşım + mevsim seçici + 2 günlük plan |
+| `sss.html` | Sık sorulan sorular |
+
+## Çalıştırma
 
 ```bash
 python -m http.server 5500
 ```
 
-Tarayıcı: http://127.0.0.1:5500
+http://127.0.0.1:5500
 
-## Kaynaklar (özet)
+## Özellikler
+
+- Marka odaklı hero ve responsive tasarım
+- Yer filtreleri (tarih / doğa / kültür)
+- Mevsim seçici rehber
+- SSS accordion
+- Favicon, robots.txt, sitemap.xml
+- Express turizm uygulaması: `wanderlust-mern-fullstack/`
+
+## Kaynaklar
 
 - [Malatya Valiliği — Arslantepe](https://www.malatya.gov.tr/arslantepe-hoyugu)
-- [Kültür ve Turizm İl Müdürlüğü — Gezilecek Yerler](https://malatya.ktb.gov.tr/TR-378938/gezilecek-yerler.html)
-- [Kültür Portalı — Malatya Mutfağı](https://www.kulturportali.gov.tr/turkiye/malatya/neyenir/malatya-mutfagi)
-- [Malatya Büyükşehir — Ulaşım](https://www.malatya.bel.tr/sayfa/sehrin-ulasimi)
+- [KTB Gezilecek Yerler](https://malatya.ktb.gov.tr/TR-378938/gezilecek-yerler.html)
+- [Kültür Portalı — Mutfak](https://www.kulturportali.gov.tr/turkiye/malatya/neyenir/malatya-mutfagi)
+- [Malatya Büyükşehir — Ulaşım / Festival](https://www.malatya.bel.tr)
 
-## Express uygulaması
+## GitHub Pages
 
-`wanderlust-mern-fullstack/` klasöründe yer listesi + auth + yorum sistemi vardır.
-Malatya seed verisi `init/data.js` içindedir. Çalıştırmak için MongoDB Atlas, `.env` ve `npm install` gerekir (OneDrive senkron klasörlerinde `npm install` sorun çıkarabilir; yerel diske kopyalayın).
-
-Detay: [wanderlust-mern-fullstack/README.md](wanderlust-mern-fullstack/README.md)
+Settings → Pages → Deploy from `main` / root. Site:  
+`https://arch-yunus.github.io/MALATYA-BOOTCAMP/`

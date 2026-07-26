@@ -42,5 +42,51 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("is-visible"));
 }
 
+/* Place category filters */
+const filterBar = document.querySelector("[data-filter-bar]");
+const spots = document.querySelectorAll("[data-spots] .spot");
+const filterEmpty = document.querySelector("[data-filter-empty]");
+
+filterBar?.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-filter]");
+  if (!btn) return;
+
+  const filter = btn.dataset.filter;
+  filterBar.querySelectorAll("[data-filter]").forEach((el) => {
+    el.classList.toggle("is-active", el === btn);
+  });
+
+  let visible = 0;
+  spots.forEach((spot) => {
+    const cats = (spot.dataset.category || "").split(/\s+/);
+    const show = filter === "all" || cats.includes(filter);
+    spot.hidden = !show;
+    if (show) visible += 1;
+  });
+
+  if (filterEmpty) filterEmpty.hidden = visible > 0;
+});
+
+/* Season switcher */
+const seasonSwitch = document.querySelector("[data-season-switch]");
+
+seasonSwitch?.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-season]");
+  if (!btn) return;
+
+  const season = btn.dataset.season;
+  seasonSwitch.querySelectorAll("[data-season]").forEach((el) => {
+    const active = el === btn;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  seasonSwitch.querySelectorAll("[data-season-panel]").forEach((panel) => {
+    const match = panel.dataset.seasonPanel === season;
+    panel.classList.toggle("is-active", match);
+    panel.hidden = !match;
+  });
+});
+
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();

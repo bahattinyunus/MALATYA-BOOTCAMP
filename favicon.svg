@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Malatya">
+  <rect width="64" height="64" rx="8" fill="#143328"/>
+  <circle cx="32" cy="30" r="14" fill="#c86a1a"/>
+  <circle cx="32" cy="30" r="6" fill="#f3efe7"/>
+  <path d="M20 48c4-6 8-9 12-9s8 3 12 9" fill="none" stroke="#d7e2dc" stroke-width="3" stroke-linecap="round"/>
+</svg>
