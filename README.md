@@ -41,3 +41,7 @@ http://127.0.0.1:5500
 
 Settings → Pages → Deploy from `main` / root. Site:  
 `https://arch-yunus.github.io/MALATYA-BOOTCAMP/`
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
